@@ -67,9 +67,22 @@ footer{color:#71809a;text-align:center;margin-top:60px;font-size:14px}
 <div id="paypage" style="display:none" class="box">
 <h3>Step 2 — Payment</h3>
 <p><span class="price">$500<small>/month</small></span></p>
-<p>Pay by bank transfer to the account details we send to your email after you submit Step 1. Use your business name as the payment reference.</p>
+<p>Pay $500 by wire / ACH transfer:</p>
+<div style="background:#070d1a;border:1px solid #263650;border-radius:14px;padding:16px;line-height:1.9">
+Account Name: <b style="color:#fff">Rosemary Darkey</b><br>
+Account Number: <b style="color:#fff">212823802412</b><br>
+Wire Routing: <b style="color:#fff">101019644</b><br>
+ACH Routing: <b style="color:#fff">101019644</b><br>
+Account Type: <b style="color:#fff">Checking</b><br>
+Bank: <b style="color:#fff">Lead Bank</b>, 1801 Main St., Kansas City, MO 64108
+</div>
+<p>Use your <b style="color:#fff">business name as the payment reference</b> so we can match your payment.</p>
 <p>Once payment is confirmed: <b style="color:#fff">approved</b> — your Sarah is built and tested within <b style="color:#fff">24 hours</b>, then she goes live on your number.</p>
-<button class="cta" id="paidbtn" style="max-width:420px">I have paid — start my 24-hour setup</button>
+<h3>Confirm your payment</h3>
+<label>Amount paid<input id="payamount" value="$500"></label>
+<label>Date paid<input id="paydate" type="date"></label>
+<label>Bank confirmation / reference number<input id="payref" placeholder="Confirmation number from your bank"></label>
+<button class="cta" id="paidbtn" style="max-width:420px;margin-top:14px">Submit payment for verification</button>
 <div id="paystatus" style="margin-top:12px;color:#a8b3c7"></div>
 </div>
 </section>
@@ -198,5 +211,5 @@ window.location.href='mailto:setroland123@gmail.com?subject='+encodeURIComponent
 wiz.style.display='none';document.getElementById('paypage').style.display='block';
 document.getElementById('paypage').scrollIntoView({behavior:'smooth'});});
 document.getElementById('paidbtn').onclick=()=>{window.location.href='mailto:setroland123@gmail.com?subject='+encodeURIComponent('Paid $500 - start 24h setup - '+(answers.business||''))+'&body='+encodeURIComponent('Business: '+(answers.business||'')+'\nContact: '+(answers.contact||'')+'\nPayment sent by bank transfer, reference = business name.');
-document.getElementById('paystatus').textContent='Thank you. Once payment is confirmed you are approved and setup completes within 24 hours.';};
+document.getElementById('paystatus').textContent='Payment submitted for verification. We check it against our bank, then email your approval. Setup completes within 24 hours of approval.';};
 </script></body></html>
