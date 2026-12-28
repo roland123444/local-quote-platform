@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sarah Admin</title>
+<style>body{margin:0;font-family:system-ui;background:#070d1a;color:#eef2f8}.wrap{max-width:980px;margin:auto;padding:24px}h1{margin:0 0 6px}.sub{color:#a8b3c7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0}.box{background:#0d1628;border:1px solid #1d2c47;border-radius:16px;padding:18px}.big{font-size:34px;font-weight:800}input,textarea,select{width:100%;background:#070d1a;border:1px solid #263650;border-radius:10px;color:#fff;padding:12px;margin:6px 0 12px}button{background:#22c55e;border:0;border-radius:999px;padding:13px 20px;font-weight:800;cursor:pointer}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #1d2c47;padding:10px;text-align:left}</style></head>
+<body><div class="wrap" id="gate"><h1>Sarah Admin</h1><p class="sub">Owner only.</p>
+<label>Admin password<input id="pw" type="password"></label><button onclick="unlock()">Enter</button><div id="err" style="color:#f87171;margin-top:10px"></div></div>
+<div class="wrap" id="app" style="display:none"><h1>Sarah control room</h1><p class="sub">Clients, payments, setups, outreach. Only you.</p>
+<div class="grid"><div class="box"><div class="big" id="cClients">0</div>Clients</div><div class="box"><div class="big" id="cPaid">0</div>Paid / confirmed</div><div class="box"><div class="big" id="cSetup">0</div>In 24h setup</div><div class="box"><div class="big" id="cRev">$0</div>Monthly revenue</div></div>
+<h2>Add / update client</h2>
+<input id="business" placeholder="Business name"><input id="contact" placeholder="Contact + phone + email">
+<select id="stage"><option>Lead</option><option>Demo tried</option><option>Form submitted</option><option>Payment submitted - verify</option><option>Paid - confirmed</option><option>Setup running 24h</option><option>Live</option><option>Cancelled</option></select>
+<textarea id="notes" placeholder="Notes: number forwarding, answers, payment reference..."></textarea>
+<button onclick="save()">Save client</button>
+<h2>Clients</h2><table><thead><tr><th>Business</th><th>Contact</th><th>Stage</th><th>Notes</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="sub">Data saves in this browser on this device. Real multi-device backend with login comes before first paying client goes live.</p></div>
+<script>
+// Change this password before sharing admin link. Client-side gate only.
+const ADMIN_PW="sarah-owner-2026";
+function unlock(){if(document.getElementById('pw').value===ADMIN_PW){gate.style.display='none';app.style.display='block';render();}else err.textContent='Wrong password';}
+let clients=JSON.parse(localStorage.getItem('sarahClients')||'[]');
+function save(){clients.push({b:business.value,c:contact.value,s:stage.value,n:notes.value});localStorage.setItem('sarahClients',JSON.stringify(clients));render();}
+function render(){rows.innerHTML=clients.map(x=>'<tr><td>'+x.b+'</td><td>'+x.c+'</td><td>'+x.s+'</td><td>'+x.n+'</td></tr>').join('');
+cClients.textContent=clients.length;cPaid.textContent=clients.filter(x=>x.s.includes('Paid')||x.s==='Live').length;
+cSetup.textContent=clients.filter(x=>x.s.includes('Setup')).length;
+cRev.textContent='$'+(clients.filter(x=>x.s==='Live'||x.s.includes('Paid')).length*500);}
+</script></body></html>
