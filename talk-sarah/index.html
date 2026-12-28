@@ -50,20 +50,29 @@ footer{color:#71809a;text-align:center;margin-top:60px;font-size:14px}
 <div class="box"><h3>The maths</h3><p>One roof replacement is $8,000–$25,000. One saved job covers Sarah for over a year. She only has to save one call.</p></div>
 </div></section>
 
-<section id="want"><h2>Want Sarah for your company?</h2>
-<p style="color:#a8b3c7;line-height:1.6">Fill this in once. It teaches Sarah your business: hours, services, job durations, prices and the questions your customers ask.</p>
-<form id="wantform">
-<label>Business name<input required name="business" placeholder="Your roofing company"></label>
-<label>Your name &amp; phone<input required name="contact" placeholder="Name, best phone"></label>
-<label>Email<input required type="email" name="email" placeholder="you@company.com"></label>
-<label>Working hours<input name="hours" placeholder="Mon–Sat 8am–6pm, emergency 24/7"></label>
-<label>Service area<input name="area" placeholder="Towns / miles you cover"></label>
-<label>Services &amp; how long each job takes<textarea name="services" rows="4" placeholder="Leak repair 2h, replacement 1–2 days, gutters half day…"></textarea></label>
-<label>Prices / ranges customers ask about<textarea name="prices" rows="3" placeholder="Repair from $350, replacement $8k–$25k…"></textarea></label>
-<label>Questions customers always ask<textarea name="faqs" rows="4" placeholder="Warranty? Financing? Insurance? How soon can you come?"></textarea></label>
-<button class="cta" type="submit">I want Sarah — $500/month</button>
-<div id="formstatus" style="color:#a8b3c7"></div>
-</form></section>
+<section id="want"><h2>Hire Sarah for your company</h2>
+<p style="color:#a8b3c7;line-height:1.6">Simple process. No meetings, no tech work for you.</p>
+<div class="grid">
+<div class="box"><h3>Step 1 — Tell Sarah about your company</h3><p>Answer the important questions: hours, area, services, prices, policies. This is what stops her guessing — she only answers from what you give her.</p></div>
+<div class="box"><h3>Step 2 — Pay $500/month</h3><p>Flat monthly payment to our bank. No setup fee, no per-call charges.</p></div>
+<div class="box"><h3>Step 3 — We build her in 24 hours</h3><p>We set up your Sarah with your answers, connect her to your number for missed/after-hours calls, and test her before she goes live.</p></div>
+<div class="box"><h3>Step 4 — She starts answering</h3><p>Bookings and your day schedule come straight to your phone.</p></div>
+</div>
+<p style="margin:26px 0"><button class="cta" id="hirebtn" style="max-width:420px">Hire us — start Step 1</button></p>
+
+<div id="wizard" style="display:none">
+<div id="stepbar" style="color:#38bdf8;font-weight:800;margin-bottom:12px"></div>
+<form id="wantform"></form>
+</div>
+<div id="paypage" style="display:none" class="box">
+<h3>Step 2 — Payment</h3>
+<p><span class="price">$500<small>/month</small></span></p>
+<p>Pay by bank transfer to the account details we send to your email after you submit Step 1. Use your business name as the payment reference.</p>
+<p>Once payment is confirmed: <b style="color:#fff">approved</b> — your Sarah is built and tested within <b style="color:#fff">24 hours</b>, then she goes live on your number.</p>
+<button class="cta" id="paidbtn" style="max-width:420px">I have paid — start my 24-hour setup</button>
+<div id="paystatus" style="margin-top:12px;color:#a8b3c7"></div>
+</div>
+</section>
 <footer>Sarah AI Receptionist · Demo company shown is an example · Your Sarah is built from your answers above</footer>
 </div>
 <script>
@@ -153,8 +162,41 @@ function stop(){
 }
 btn.onclick=()=>live?stop():start();
 
-document.getElementById('wantform').addEventListener('submit',e=>{e.preventDefault();
-const f=new FormData(e.target);let body='';for(const [k,v] of f.entries())body+=k+': '+v+'\n\n';
-window.location.href='mailto:setroland123@gmail.com?subject='+encodeURIComponent('I want Sarah - '+f.get('business'))+'&body='+encodeURIComponent(body);
-document.getElementById('formstatus').textContent='Opening your email to send your details. We reply with next steps.';});
+const QUESTIONS=[
+["Business name","business","Your roofing company name"],
+["Owner / contact name and best phone","contact","Name, phone — bookings are sent here"],
+["Email for payment details and setup updates","email","you@company.com"],
+["Phone number customers call today","phone","The number Sarah will answer missed/after-hours calls for"],
+["Working hours","hours","Mon-Sat 8am-6pm? Emergency 24/7?"],
+["Service area — towns and max miles","area","e.g. Myrtle Beach + 40 miles"],
+["Services you offer","services","Repairs, replacement, metal, gutters, inspections..."],
+["How long each job takes","durations","Inspection 45min, repair 2h, replacement 1-2 days..."],
+["Prices / ranges she may quote","prices","Repair from $350, replacement $8k-25k. Exact quote only after inspection?"],
+["Free inspection? How long, any conditions?","inspection","Free, 45 minutes, no obligation"],
+["Warranty — workmanship and materials","warranty","10-year workmanship, manufacturer up to 30 years"],
+["Licensed and insured? Licence details she may state","licence","Yes, licensed and insured"],
+["Financing / payment terms","payment","Monthly plans? Deposit on large jobs? Pay when complete?"],
+["Insurance / storm damage help","insurance","Documentation help, meet adjuster?"],
+["Emergency service — leaks, tarping, response time","emergency","24/7 emergency tarping from $450"],
+["Booking rules — days/times she must never book","bookingrules","No Sundays, nothing after 6pm..."],
+["Questions customers always ask + your answers","faqs","The most-asked questions, answered your way"],
+["Anything she must NEVER say or promise","never","Never promise same-day replacement, never quote exact price by phone..."]
+];
+let qi=0;const answers={};
+const wiz=document.getElementById('wizard'),form=document.getElementById('wantform'),bar=document.getElementById('stepbar');
+function showQ(){bar.textContent='Step 1 of 3 — Question '+(qi+1)+' of '+QUESTIONS.length;
+const [label,name,ph]=QUESTIONS[qi];
+form.innerHTML='<label>'+label+(name==='services'||name==='faqs'||name==='prices'||name==='durations'?'<textarea required id="ans" rows="4" placeholder="'+ph+'"></textarea>':'<input required id="ans" placeholder="'+ph+'">')+'</label>'+
+'<div style="display:flex;gap:12px"><button type="button" class="cta" id="backbtn" style="background:#1d2c47;color:#fff">Back</button><button class="cta" type="submit">'+(qi===QUESTIONS.length-1?'Continue to payment':'Continue')+'</button></div>';
+document.getElementById('ans').value=answers[name]||'';
+document.getElementById('backbtn').onclick=()=>{if(qi>0){answers[name]=document.getElementById('ans').value;qi--;showQ();}};}
+document.getElementById('hirebtn').onclick=()=>{wiz.style.display='block';showQ();wiz.scrollIntoView({behavior:'smooth'});};
+form.addEventListener('submit',e=>{e.preventDefault();answers[QUESTIONS[qi][1]]=document.getElementById('ans').value;
+if(qi<QUESTIONS.length-1){qi++;showQ();return;}
+let body='HIRE SARAH - STEP 1 ANSWERS\n\n';for(const [label,name] of QUESTIONS)body+=label+':\n'+(answers[name]||'')+'\n\n';
+window.location.href='mailto:setroland123@gmail.com?subject='+encodeURIComponent('Hire Sarah - '+(answers.business||''))+'&body='+encodeURIComponent(body);
+wiz.style.display='none';document.getElementById('paypage').style.display='block';
+document.getElementById('paypage').scrollIntoView({behavior:'smooth'});});
+document.getElementById('paidbtn').onclick=()=>{window.location.href='mailto:setroland123@gmail.com?subject='+encodeURIComponent('Paid $500 - start 24h setup - '+(answers.business||''))+'&body='+encodeURIComponent('Business: '+(answers.business||'')+'\nContact: '+(answers.contact||'')+'\nPayment sent by bank transfer, reference = business name.');
+document.getElementById('paystatus').textContent='Thank you. Once payment is confirmed you are approved and setup completes within 24 hours.';};
 </script></body></html>
