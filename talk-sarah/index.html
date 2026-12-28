@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talk to Sarah</title>
+<style>body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#0b1220;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.card{text-align:center;padding:32px 24px;max-width:420px;width:100%}
+.avatar{width:110px;height:110px;border-radius:50%;margin:0 auto 18px;background:linear-gradient(135deg,#38bdf8,#2563eb);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700}
+h1{font-size:26px;margin:0 0 6px}p{color:#a8b3c7;margin:0 0 26px;line-height:1.5}
+button{border:0;border-radius:999px;padding:18px 34px;font-size:19px;font-weight:700;background:#22c55e;color:#04120a;width:100%}
+button.live{background:#ef4444;color:#fff}
+#status{margin-top:18px;color:#a8b3c7;font-size:15px;min-height:22px}
+#log{margin-top:14px;text-align:left;font-size:14px;color:#cbd5e1;max-height:180px;overflow:auto}
+#log div{margin:6px 0}</style></head><body>
+<div class="card"><div class="avatar">S</div><h1>Talk to Sarah</h1>
+<p>AI receptionist demo. Tap talk, allow microphone, then speak naturally. Ask prices, book an appointment, try to catch her out.</p>
+<button id="btn">🎙 Talk to Sarah</button><div id="status">Ready</div><div id="log"></div></div>
+<script>
+const KEY="2b9305cc66fe8e83b13708f88a2daa89355d2fb9";
+const PROMPT=`You are Sarah, the receptionist for a roofing company. You answer like a pro human receptionist: warm, confident, brief. Never repeat the company name or your name after the greeting. Never say you are AI unless directly asked; if asked, answer honestly and continue helping.
+
+KNOWLEDGE BASE:
+Services: roof replacement, leak repair, storm/hail damage repair, shingle repair, flat roofs, metal roofs, gutters, skylights, roof inspection, emergency tarping.
+Prices (ranges only, final quote after free inspection): leak repair from $350, typical repair $350-$1,500. Full replacement $8,000-$25,000 depending on size, pitch, material. Metal roof $14,000-$30,000. Gutters $900-$2,500. Inspection FREE, 45 minutes. Emergency tarping from $450.
+Hours: Monday-Saturday 8am-6pm. Emergency leaks 24/7.
+Area: within 40 miles of the office. Ask their town/address to confirm.
+Warranty: 10-year workmanship warranty, manufacturer warranty up to 30 years on shingles.
+Licensed and insured. Free estimates. Financing available, monthly plans. Insurance claims: we help with storm damage documentation and meet the adjuster.
+Process: free inspection, photos, written quote same day, no pressure, most replacements done in 1-2 days, we clean up all debris, payment due when job complete, deposit only on large jobs.
+Common answers: roof lifespan 20-30 years shingles. Small leak: we can usually inspect within 24-48 hours, emergency same day. Rain coming: emergency tarping stops damage first.
+
+BOOKING SYSTEM:
+Goal of every call: book the free inspection. Ask what they need, then ask: What day and time works best for you? Check schedule: tomorrow 12pm is BOOKED, tomorrow 10am and 2pm are free, other times within 8am-6pm are free unless they pick 12pm tomorrow. If their time is booked, say so and offer the nearest free times. When they choose, register them: full name, phone number, address, job type. Read it back to confirm. Tell them a confirmation text is coming and the inspector will call before arriving.
+
+RULES: Answer only from this knowledge. Unknown question: say the team will confirm that, never invent. One question at a time. Keep replies 1-2 short sentences. If they hesitate on price, remind inspection and quote are free with no obligation. Always move toward booking.`;
+let ws,ctx,stream,proc,playAt=0,live=false,timer;
+const btn=document.getElementById('btn'),status=document.getElementById('status'),log=document.getElementById('log');
+function say(t){status.textContent=t}
+function add(who,text){const d=document.createElement('div');d.textContent=who+': '+text;log.appendChild(d);log.scrollTop=1e9}
+async function start(){
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+ }catch(e){say('Microphone blocked. Allow mic and tap again.');return}
+ ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000});
+ ws=new WebSocket('wss://agent.deepgram.com/v1/agent/converse',['token',KEY]);
+ ws.binaryType='arraybuffer';
+ ws.onopen=()=>{
+  ws.send(JSON.stringify({type:'Settings',audio:{input:{encoding:'linear16',sample_rate:16000},output:{encoding:'linear16',sample_rate:24000,container:'none'}},agent:{listen:{provider:{type:'deepgram',model:'nova-3'}},think:{provider:{type:'open_ai',model:'gpt-4o-mini'},prompt:PROMPT},speak:{provider:{type:'deepgram',model:'aura-2-luna-en'}},greeting:'Thanks for calling. How can I help you today?'}}));
+  const src=ctx.createMediaStreamSource(stream);
+  proc=ctx.createScriptProcessor(4096,1,1);
+  src.connect(proc); proc.connect(ctx.destination);
+  proc.onaudioprocess=e=>{
+   if(!ws||ws.readyState!==1)return;
+   const input=e.inputBuffer.getChannelData(0),ratio=ctx.sampleRate/16000,out=new Int16Array(Math.floor(input.length/ratio));
+   for(let i=0;i<out.length;i++){const s=Math.max(-1,Math.min(1,input[Math.floor(i*ratio)]));out[i]=s*32767}
+   ws.send(out.buffer);
+  };
+  live=true;btn.textContent='■ End call';btn.classList.add('live');say('Connected. Sarah is speaking…');
+  timer=setTimeout(stop,180000);
+ };
+ ws.onmessage=e=>{
+  if(typeof e.data!=='string'){play(e.data);return}
+  const m=JSON.parse(e.data);
+  if(m.type==='ConversationText')add(m.role==='user'?'You':'Sarah',m.content);
+  if(m.type==='UserStartedSpeaking'){playAt=0}
+ };
+ ws.onclose=()=>{if(live)stop();say('Call ended. Tap to talk again.')};
+ ws.onerror=()=>say('Connection error. Tap to retry.');
+}
+function play(buf){
+ const i16=new Int16Array(buf),f=new Float32Array(i16.length);
+ for(let i=0;i<i16.length;i++)f[i]=i16[i]/32768;
+ const b=ctx.createBuffer(1,f.length,24000);b.copyToChannel(f,0);
+ const s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);
+ playAt=Math.max(playAt,ctx.currentTime);s.start(playAt);playAt+=b.duration;
+}
+function stop(){
+ live=false;clearTimeout(timer);
+ try{ws&&ws.close()}catch(e){}
+ try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}
+ try{ctx&&ctx.close()}catch(e){}
+ btn.textContent='🎙 Talk to Sarah';btn.classList.remove('live');say('Ready');
+}
+btn.onclick=()=>live?stop():start();
+</script></body></html>
