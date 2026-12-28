@@ -1,0 +1,23 @@
+*{box-sizing:border-box}body{margin:0;background:#f4efe6;color:#0d2b33;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 26px;background:#f4efe6d9;backdrop-filter:blur(12px)}
+.brand{font-weight:900;letter-spacing:.18em;font-size:13px}.nav a{background:#0e7c86;color:#fff;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:800}
+.hero{min-height:100svh;display:grid;align-items:end;padding:110px 26px 48px;background:linear-gradient(#0d2b3300 35%,#0d2b33d9),url('../pool-hero-v6.webp') center/cover;color:#fff}
+.hero h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(52px,10vw,124px);line-height:.95;margin:12px 0}.hero h1 span{font-style:italic;color:#8fe8f2}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:12px;font-weight:800;color:#8fe8f2}.hero p{font-size:20px;max-width:620px;line-height:1.6}
+section{max-width:1120px;margin:auto;padding:13vh 26px}.kicker{letter-spacing:.28em;text-transform:uppercase;color:#0e7c86;font-size:12px;font-weight:900}
+h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(40px,7vw,76px);line-height:1.02;margin:14px 0 20px}.lead{font-size:19px;line-height:1.65;color:#33565f;max-width:680px}
+.fillwrap{height:260svh}.fillstage{position:sticky;top:0;height:100svh;display:grid;align-content:center;max-width:1120px;margin:auto;padding:0 26px}
+.poolbox{margin-top:36px;border:3px solid #0d2b33;border-radius:0 0 46px 46px;height:300px;position:relative;overflow:hidden;background:#e8dfcf}
+.water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#5fd4e6,#0e7c86)}
+.water:before{content:"";position:absolute;top:-14px;left:0;right:0;height:28px;background:radial-gradient(circle at 20px 14px,#5fd4e6 18px,transparent 19px) repeat-x;background-size:44px 28px}
+.stage-label{font-size:22px;font-weight:800;margin-top:22px}.stage-pay{color:#0e7c86;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:40px}
+.card,.formwrap{background:#fffdf8;border:1px solid #0d2b3322;border-radius:26px;padding:30px}.card h3{font-size:24px;margin:0 0 10px}.card p{color:#33565f;line-height:1.65}.price{font-size:34px;color:#0e7c86;font-weight:900;margin-top:16px}
+.step{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid #0d2b3322;max-width:760px}.num{width:50px;height:50px;flex:0 0 50px;border-radius:50%;display:grid;place-items:center;background:#0e7c86;color:#fff;font-weight:900;font-size:21px}.step p{color:#33565f;line-height:1.65}
+details{border-bottom:1px solid #0d2b3322;padding:20px 0;max-width:820px}summary{cursor:pointer;font-size:21px;font-weight:800}details p{color:#33565f;line-height:1.65}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0}input,select,textarea{width:100%;padding:16px;border-radius:14px;border:1px solid #0d2b3333;background:#fff;font:inherit;color:#0d2b33}textarea{grid-column:1/-1}
+button{width:100%;padding:18px;border:0;border-radius:999px;background:#0e7c86;color:#fff;font-size:18px;font-weight:900;cursor:pointer}.note{color:#5a767e;line-height:1.6;margin-top:14px}
+footer{max-width:1120px;margin:auto;padding:50px 26px 80px;color:#5a767e;line-height:1.7}
+.reveal{opacity:0;transform:translateY(44px)}
+@media(max-width:680px){.formgrid{grid-template-columns:1fr}.poolbox{height:220px}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
