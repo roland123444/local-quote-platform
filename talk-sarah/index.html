@@ -222,10 +222,10 @@ document.getElementById('hirebtn').onclick=()=>{wiz.style.display='block';showQ(
 form.addEventListener('submit',e=>{e.preventDefault();if(!document.getElementById('ans').value.trim()){alert('Please answer this question — Sarah needs it to answer customers correctly.');return;}answers[QUESTIONS[qi][1]]=document.getElementById('ans').value;
 if(qi<QUESTIONS.length-1){qi++;showQ();return;}
 let body='HIRE SARAH - STEP 1 ANSWERS\n\n';for(const [label,name] of QUESTIONS)body+=label+':\n'+(answers[name]||'')+'\n\n';
-window.location.href='mailto:setroland123@gmail.com?subject='+encodeURIComponent('Hire Sarah - '+(answers.business||''))+'&body='+encodeURIComponent(body);
+window.location.href='mailto:ringreadylimited@gmail.com?subject='+encodeURIComponent('Hire Sarah - '+(answers.business||''))+'&body='+encodeURIComponent(body);
 bump('form-submitted');wiz.style.display='none';document.getElementById('paypage').style.display='block';
 document.getElementById('paypage').scrollIntoView({behavior:'smooth'});});
-document.getElementById('paidbtn').onclick=()=>{window.location.href='mailto:setroland123@gmail.com?subject='+encodeURIComponent('Paid $500 - start 24h setup - '+(answers.business||''))+'&body='+encodeURIComponent('Business: '+(answers.business||'')+'\nContact: '+(answers.contact||'')+'\nPayment sent by bank transfer, reference = business name.');
+document.getElementById('paidbtn').onclick=()=>{window.location.href='mailto:ringreadylimited@gmail.com?subject='+encodeURIComponent('Paid $500 - start 24h setup - '+(answers.business||''))+'&body='+encodeURIComponent('Business: '+(answers.business||'')+'\nContact: '+(answers.contact||'')+'\nPayment sent by bank transfer, reference = business name.');
 document.getElementById('paystatus').textContent='Payment submitted for verification. We check it against our bank, then email your approval. Setup completes within 24 hours of approval.';};
 </script><script>
 // Visit / usage counters (free counter service, no personal data)
