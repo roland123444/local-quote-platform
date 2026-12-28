@@ -195,16 +195,31 @@ const QUESTIONS=[
 ["Questions customers always ask + your answers","faqs","The most-asked questions, answered your way"],
 ["Anything she must NEVER say or promise","never","Never promise same-day replacement, never quote exact price by phone..."]
 ];
+const OPTIONS={
+phone:["Keep our number, forward missed/after-hours to Sarah","Keep our number, Sarah answers all calls","Give us a new number"],
+hours:["Mon-Fri 8am-6pm","Mon-Sat 8am-6pm","Mon-Sat 7am-7pm","Emergency 24/7","No Sundays"],
+inspection:["Free inspection","Free, 45 minutes","Free, no obligation","Paid inspection, credited to job"],
+licence:["Licensed and insured","Licensed","Insured","Details on request"],
+payment:["Financing / monthly plans","Pay when job complete","Deposit on large jobs","Cards accepted","No deposit"],
+insurance:["Help with storm documentation","Meet the adjuster","Customer files own claim"],
+emergency:["24/7 emergency leaks","Emergency tarping","Same-day emergency if possible","No emergency service"],
+services:["Leak repair","Full replacement","Metal roofs","Gutters","Inspections","Storm damage","Shingle repair"],
+bookingrules:["No Sundays","Nothing after 6pm","No same-day booking","Emergency anytime"]
+};
 let qi=0;const answers={};
 const wiz=document.getElementById('wizard'),form=document.getElementById('wantform'),bar=document.getElementById('stepbar');
 function showQ(){bar.textContent='Step 1 of 3 — Question '+(qi+1)+' of '+QUESTIONS.length;
 const [label,name,ph]=QUESTIONS[qi];
-form.innerHTML='<label>'+label+(name==='services'||name==='faqs'||name==='prices'||name==='durations'?'<textarea required id="ans" rows="4" placeholder="'+ph+'"></textarea>':'<input required id="ans" placeholder="'+ph+'">')+'</label>'+
+const opts=(OPTIONS[name]||[]).map(o=>'<button type="button" class="opt" data-v="'+o+'" style="background:#1d2c47;color:#fff;border:1px solid #38bdf8;border-radius:999px;padding:10px 14px;margin:4px;cursor:pointer">'+o+'</button>').join('');
+form.innerHTML='<label>'+label+'</label>'+(opts?'<div style="margin:8px 0">'+opts+'</div><div style="color:#a8b3c7;font-size:14px">Tap all that apply, then add details below.</div>':'')+(name==='services'||name==='faqs'||name==='prices'||name==='durations'?'<textarea id="ans" rows="4" placeholder="'+ph+'"></textarea>':'<input id="ans" placeholder="'+ph+'">')+
 '<div style="display:flex;gap:12px"><button type="button" class="cta" id="backbtn" style="background:#1d2c47;color:#fff">Back</button><button class="cta" type="submit">'+(qi===QUESTIONS.length-1?'Continue to payment':'Continue')+'</button></div>';
 document.getElementById('ans').value=answers[name]||'';
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const a=document.getElementById('ans');const v=b.dataset.v;
+if(a.value.includes(v)){a.value=a.value.replace(v,'').replace(/;;/g,';').trim();b.style.background='#1d2c47';}
+else{a.value=(a.value?a.value.replace(/;?\s*$/,'')+'; ':'')+v;b.style.background='#0369a1';}});
 document.getElementById('backbtn').onclick=()=>{if(qi>0){answers[name]=document.getElementById('ans').value;qi--;showQ();}};}
 document.getElementById('hirebtn').onclick=()=>{wiz.style.display='block';showQ();wiz.scrollIntoView({behavior:'smooth'});};
-form.addEventListener('submit',e=>{e.preventDefault();answers[QUESTIONS[qi][1]]=document.getElementById('ans').value;
+form.addEventListener('submit',e=>{e.preventDefault();if(!document.getElementById('ans').value.trim()){alert('Please answer this question — Sarah needs it to answer customers correctly.');return;}answers[QUESTIONS[qi][1]]=document.getElementById('ans').value;
 if(qi<QUESTIONS.length-1){qi++;showQ();return;}
 let body='HIRE SARAH - STEP 1 ANSWERS\n\n';for(const [label,name] of QUESTIONS)body+=label+':\n'+(answers[name]||'')+'\n\n';
 window.location.href='mailto:setroland123@gmail.com?subject='+encodeURIComponent('Hire Sarah - '+(answers.business||''))+'&body='+encodeURIComponent(body);
