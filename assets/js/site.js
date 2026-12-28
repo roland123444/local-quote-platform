@@ -73,7 +73,7 @@ if (canvas) {
         if (bar) bar.style.width = (self.progress * 100) + '%';
         if (sub) sub.textContent = self.progress > 0.55
           ? 'This could be your backyard. One builder. One real quote.'
-          : 'Scroll — the camera flies you in over the water.';
+          : 'Scroll — watch the pool build itself.';
         if (hint) hint.textContent = self.progress > 0.92 ? 'Keep scrolling for your quote ↓' : 'Scroll to fly in ↓';
       }
     },
