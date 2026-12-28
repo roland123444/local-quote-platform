@@ -4,6 +4,7 @@
 <label>Admin password<input id="pw" type="password"></label><button onclick="unlock()">Enter</button><div id="err" style="color:#f87171;margin-top:10px"></div></div>
 <div class="wrap" id="app" style="display:none"><h1>Sarah control room</h1><p class="sub">Clients, payments, setups, outreach. Only you.</p>
 <div class="grid"><div class="box"><div class="big" id="cClients">0</div>Clients</div><div class="box"><div class="big" id="cPaid">0</div>Paid / confirmed</div><div class="box"><div class="big" id="cSetup">0</div>In 24h setup</div><div class="box"><div class="big" id="cRev">$0</div>Monthly revenue</div></div>
+<h2>Live counters</h2><div class="grid" id="counters"></div>
 <h2>Add / update client</h2>
 <input id="business" placeholder="Business name"><input id="contact" placeholder="Contact + phone + email">
 <select id="stage"><option>Lead</option><option>Demo tried</option><option>Form submitted</option><option>Payment submitted - verify</option><option>Paid - confirmed</option><option>Setup running 24h</option><option>Live</option><option>Cancelled</option></select>
@@ -17,7 +18,12 @@ const ADMIN_PW="sarah-owner-2026";
 function unlock(){if(document.getElementById('pw').value===ADMIN_PW){gate.style.display='none';app.style.display='block';render();}else err.textContent='Wrong password';}
 let clients=JSON.parse(localStorage.getItem('sarahClients')||'[]');
 function save(){clients.push({b:business.value,c:contact.value,s:stage.value,n:notes.value});localStorage.setItem('sarahClients',JSON.stringify(clients));render();}
-function render(){rows.innerHTML=clients.map(x=>'<tr><td>'+x.b+'</td><td>'+x.c+'</td><td>'+x.s+'</td><td>'+x.n+'</td></tr>').join('');
+async function counters(){const keys=[['visits','Page visits'],['talk-sarah','Talked to Sarah'],['hire-clicks','Clicked Hire'],['form-submitted','Form submitted'],['payment-submitted','Payment submitted']];
+let html='';for(const [k,label] of keys){let v='-';try{const r=await fetch('https://abacus.jasoncameron.dev/get/sarah-ai-receptionist/'+k);const j=await r.json();v=j.count??j.value??'-';}catch(e){}
+html+='<div class="box"><div class="big">'+v+'</div>'+label+'</div>';}
+html+='<div class="box"><div class="big">'+clients.filter(x=>x.s.includes('Paid')||x.s==='Live').length+'</div>Really paid (confirmed by you)</div>';
+document.getElementById('counters').innerHTML=html;}
+function render(){counters();rows.innerHTML=clients.map(x=>'<tr><td>'+x.b+'</td><td>'+x.c+'</td><td>'+x.s+'</td><td>'+x.n+'</td></tr>').join('');
 cClients.textContent=clients.length;cPaid.textContent=clients.filter(x=>x.s.includes('Paid')||x.s==='Live').length;
 cSetup.textContent=clients.filter(x=>x.s.includes('Setup')).length;
 cRev.textContent='$'+(clients.filter(x=>x.s==='Live'||x.s.includes('Paid')).length*500);}

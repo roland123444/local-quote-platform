@@ -223,8 +223,18 @@ form.addEventListener('submit',e=>{e.preventDefault();if(!document.getElementByI
 if(qi<QUESTIONS.length-1){qi++;showQ();return;}
 let body='HIRE SARAH - STEP 1 ANSWERS\n\n';for(const [label,name] of QUESTIONS)body+=label+':\n'+(answers[name]||'')+'\n\n';
 window.location.href='mailto:setroland123@gmail.com?subject='+encodeURIComponent('Hire Sarah - '+(answers.business||''))+'&body='+encodeURIComponent(body);
-wiz.style.display='none';document.getElementById('paypage').style.display='block';
+bump('form-submitted');wiz.style.display='none';document.getElementById('paypage').style.display='block';
 document.getElementById('paypage').scrollIntoView({behavior:'smooth'});});
 document.getElementById('paidbtn').onclick=()=>{window.location.href='mailto:setroland123@gmail.com?subject='+encodeURIComponent('Paid $500 - start 24h setup - '+(answers.business||''))+'&body='+encodeURIComponent('Business: '+(answers.business||'')+'\nContact: '+(answers.contact||'')+'\nPayment sent by bank transfer, reference = business name.');
 document.getElementById('paystatus').textContent='Payment submitted for verification. We check it against our bank, then email your approval. Setup completes within 24 hours of approval.';};
+</script><script>
+// Visit / usage counters (free counter service, no personal data)
+function bump(k){fetch('https://abacus.jasoncameron.dev/hit/sarah-ai-receptionist/'+k').catch(()=>{});}
+bump('visits');
+document.addEventListener('DOMContentLoaded',()=>{
+ const b=document.getElementById('btn'); if(b)b.addEventListener('click',()=>bump('talk-sarah'));
+ document.querySelectorAll('a[href="#want"]').forEach(a=>a.addEventListener('click',()=>bump('hire-clicks')));
+ const h=document.getElementById('hirebtn'); if(h)h.addEventListener('click',()=>bump('hire-clicks'));
+ const paid=document.getElementById('paidbtn'); if(paid)paid.addEventListener('click',()=>bump('payment-submitted'));
+});
 </script></body></html>
