@@ -14,7 +14,7 @@
 <p class="sub">Data saves in this browser on this device. Real multi-device backend with login comes before first paying client goes live.</p></div>
 <script>
 // Change this password before sharing admin link. Client-side gate only.
-const ADMIN_PW="sarah-owner-2026";
+const ADMIN_PW="Benzy@1234";
 function unlock(){if(document.getElementById('pw').value===ADMIN_PW){gate.style.display='none';app.style.display='block';render();}else err.textContent='Wrong password';}
 let clients=JSON.parse(localStorage.getItem('sarahClients')||'[]');
 function save(){clients.push({b:business.value,c:contact.value,s:stage.value,n:notes.value});localStorage.setItem('sarahClients',JSON.stringify(clients));render();}
