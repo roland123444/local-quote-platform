@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pools in Myrtle Beach, SC — Big Wave Preview</title>
+<meta name="description" content="Custom pools in Myrtle Beach, SC. Scroll: live water fills the pool stage by stage. Free quote from one matched local builder.">
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07242e;color:#eaf7f9;font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:linear-gradient(#04161dcc,#04161d00)}
+.brand{font-weight:900;letter-spacing:.16em;font-size:12px}.nav a{background:#f2c230;color:#07242e;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px}
+.scrub{height:340svh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.line{position:absolute;left:20px;right:20px;bottom:12svh;z-index:3;opacity:0;transform:translateY(26px);pointer-events:none;text-shadow:0 2px 24px #0009}
+.line .kick{letter-spacing:.28em;text-transform:uppercase;font-size:11px;font-weight:900;color:#8fe8f2}
+.line h1,.line h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(42px,11vw,96px);line-height:.98;margin:8px 0}
+.line p{font-size:17px;line-height:1.55;max-width:560px;margin:0}
+.bar{position:absolute;left:20px;right:20px;bottom:26px;height:3px;background:#ffffff33;border-radius:9px;z-index:4}
+.bar i{display:block;height:100%;width:0;background:#f2c230;border-radius:9px}
+.hint{position:absolute;right:20px;bottom:38px;z-index:4;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+section{max-width:1040px;margin:auto;padding:12vh 20px;background:#f4efe6;color:#0d2b33}
+section.alt{background:#fffdf8}
+.kicker{letter-spacing:.28em;text-transform:uppercase;color:#0e7c86;font-size:12px;font-weight:900}
+h2.big{font-family:Georgia,serif;font-weight:500;font-size:clamp(38px,8vw,68px);line-height:1.02;margin:12px 0 18px}
+.lead{font-size:18px;line-height:1.65;color:#33565f;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:34px}
+.card{background:#fff;border:1px solid #0d2b3322;border-radius:24px;padding:26px}
+.card h3{margin:0 0 8px}.card p{color:#33565f;line-height:1.6}.price{font-size:32px;color:#0e7c86;font-weight:900;margin-top:14px}
+.step{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid #0d2b3322;max-width:720px}
+.num{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;background:#0e7c86;color:#fff;font-weight:900}
+.step p{color:#33565f;line-height:1.6;margin:4px 0 0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+input,select,textarea{width:100%;padding:15px;border-radius:14px;border:1px solid #0d2b3333;background:#fff;font:inherit;color:#0d2b33}
+textarea{grid-column:1/-1}button{width:100%;padding:17px;border:0;border-radius:999px;background:#0e7c86;color:#fff;font-size:17px;font-weight:900}
+.note{color:#5a767e;line-height:1.6}
+footer{padding:44px 20px 70px;background:#07242e;color:#b9d6dc;line-height:1.7;font-size:14px}
+@media(max-width:680px){.formgrid{grid-template-columns:1fr}.line{bottom:14svh}}
+</style></head><body>
+<nav class="nav"><div class="brand">POOLS · MYRTLE BEACH</div><a href="#quote">Get my quote</a></nav>
+
+<div class="scrub" id="scrub"><div class="stage">
+<canvas id="cv" aria-label="A swimming pool filling with live animated water as you scroll"></canvas>
+<div class="line" data-a="0" data-b="0.22"><div class="kick">Myrtle Beach · South Carolina</div><h1>Pools in<br>Myrtle Beach</h1><p>Scroll down. The water is calculated live — and the pool fills as the build progresses.</p></div>
+<div class="line" data-a="0.24" data-b="0.46"><div class="kick">Stage 1–2 · Dig &amp; shell</div><h2>Shaped to<br>your yard.</h2><p>Groundworks, steel and shell first. First payment stage, in writing before anyone digs.</p></div>
+<div class="line" data-a="0.48" data-b="0.70"><div class="kick">Stage 3 · Finish</div><h2>Tile, coping,<br>waterline.</h2><p>The finish you choose is the finish in the contract — no substitutions, no surprises.</p></div>
+<div class="line" data-a="0.72" data-b="1.20"><div class="kick">Stage 4 · Fill &amp; swim</div><h2>This could be<br>your backyard.</h2><p>Typical builds $55k–$120k, paid in stages. One matched local builder, not ten companies.</p></div>
+<div class="hint">Scroll</div><div class="bar"><i id="bar"></i></div>
+</div></div>
+
+<section><div class="kicker">Pool types &amp; prices</div><h2 class="big">Real ranges, confirmed on site.</h2>
+<p class="lead">Typical Myrtle Beach builds run $55k–$120k depending on size, finish and extras. Your matched builder confirms the exact price after a site visit — never a fake instant quote.</p>
+<div class="grid">
+<div class="card"><h3>Fiberglass</h3><p>Fastest install, smooth finish, set shapes.</p><div class="price">from $55k</div></div>
+<div class="card"><h3>Gunite / concrete</h3><p>Any shape, tanning ledge, spa, waterfall.</p><div class="price">from $75k</div></div>
+<div class="card"><h3>Infinity edge</h3><p>Waterline vanishing into marsh or ocean view.</p><div class="price">from $110k</div></div>
+</div></section>
+
+<section class="alt"><div class="kicker">How it works</div><h2 class="big">One builder. No bidding war.</h2>
+<div class="step"><div class="num">1</div><div><h3>Request your quote</h3><p>Tell us your yard, budget and swim-by month.</p></div></div>
+<div class="step"><div class="num">2</div><div><h3>Matched to one local builder</h3><p>Your request goes to one partner builder for this area — not sold to ten companies.</p></div></div>
+<div class="step"><div class="num">3</div><div><h3>Site visit &amp; written price</h3><p>They measure, design and price it in writing, stage by stage.</p></div></div>
+<div class="step"><div class="num">4</div><div><h3>We check in</h3><p>We personally contact you for a review of how the deal went.</p></div></div></section>
+
+<section id="quote"><div class="kicker">Free quote</div><h2 class="big">Request my pool quote.</h2>
+<form id="lead-form"><div class="formgrid">
+<input name="name" placeholder="Your name" required><input name="phone" placeholder="Phone" required>
+<input name="email" type="email" placeholder="Email">
+<select name="budget"><option>$55k–$75k</option><option>$75k–$100k</option><option>$100k+</option><option>Not sure yet</option></select>
+<select name="timeline"><option>Swim this summer</option><option>Next 6 months</option><option>Planning ahead</option></select>
+<textarea name="vision" placeholder="Your yard, pool vision, anything we should know"></textarea></div>
+<button type="submit">Request my free quote</button><p class="note" id="form-msg">Preview page — form not connected yet. By submitting on the live page you agree we may share your details with one matched local pool builder.</p></form></section>
+
+<footer>Pools in Myrtle Beach is a referral service. We match homeowners with one local pool builder partner; building contracts and payments are directly with the builder. Prices are typical ranges, confirmed in writing after a site visit. Preview: live-water system adapted from MotionSites Big Wave Rider (MIT), rebuilt light for phones — no 3D models, no video.</footer>
+
+<script>
+"use strict";
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const scrub=document.getElementById('scrub'),bar=document.getElementById('bar');
+const lines=[...document.querySelectorAll('.line')];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const q=new URLSearchParams(location.search);
+let W=0,H=0,dpr=1,prog=0,target=0,t0=performance.now(),visible=true;
+function resize(){dpr=Math.min(devicePixelRatio||1,innerWidth<700?1.5:2);
+ W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);}
+addEventListener('resize',resize);resize();
+function progress(){if(q.has('p'))return Math.min(1,Math.max(0,parseFloat(q.get('p'))||0));
+ const r=scrub.getBoundingClientRect(),total=scrub.offsetHeight-innerHeight;
+ return Math.min(1,Math.max(0,-r.top/Math.max(1,total)));}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>t*t*(3-2*t);
+// deterministic sparkles (sun glitter / foam lace, Big Wave idea, no assets)
+const spark=[];let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+for(let i=0;i<260;i++)spark.push({x:rnd(),y:rnd(),s:.6+rnd()*1.8,ph:rnd()*6.28});
+function draw(now){
+ const t=reduced?0:(now-t0)/1000;
+ target=progress();if(q.has('p'))prog=target;prog+=(target-prog)*(reduced?1:.14);if(Math.abs(target-prog)<.0004)prog=target;
+ const p=prog;
+ // camera descends straight as scroll progresses (locked centre, no pan/orbit)
+ const horizon=lerp(H*.30,H*.16,smooth(p));
+ // sky
+ let g=ctx.createLinearGradient(0,0,0,horizon*1.6);
+ g.addColorStop(0,'#7ec8e8');g.addColorStop(.7,'#cdeef2');g.addColorStop(1,'#f6e8c8');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,horizon+2);
+ // sun + glow
+ const sx=W*.78,sy=horizon*.42;
+ g=ctx.createRadialGradient(sx,sy,4,sx,sy,H*.34);
+ g.addColorStop(0,'rgba(255,244,200,.95)');g.addColorStop(.18,'rgba(255,226,150,.45)');g.addColorStop(1,'rgba(255,226,150,0)');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,horizon+2);
+ ctx.fillStyle='#fff6d8';ctx.beginPath();ctx.arc(sx,sy,Math.max(16,H*.028),0,6.29);ctx.fill();
+ // distant palms / houses silhouettes
+ ctx.fillStyle='#2c6e63';
+ for(let i=0;i<7;i++){const x=W*(.04+i*.15),h=H*(.05+((i*37)%10)/220);
+  ctx.fillRect(x,horizon-h,3,h);
+  for(let j=0;j<5;j++){const a=-2.6+j*.55;ctx.beginPath();ctx.moveTo(x+1,horizon-h);
+   ctx.quadraticCurveTo(x+1+Math.cos(a)*34,horizon-h+Math.sin(a)*22-8,x+1+Math.cos(a)*52,horizon-h+Math.sin(a)*30+12);
+   ctx.lineWidth=3;ctx.strokeStyle='#2c6e63';ctx.stroke();}}
+ ctx.fillStyle='#e9e2d2';ctx.fillRect(W*.06,horizon-H*.045,W*.16,H*.045);
+ ctx.fillStyle='#b4552f';ctx.beginPath();ctx.moveTo(W*.05,horizon-H*.045);ctx.lineTo(W*.14,horizon-H*.085);ctx.lineTo(W*.23,horizon-H*.045);ctx.fill();
+ // deck
+ g=ctx.createLinearGradient(0,horizon,0,H);
+ g.addColorStop(0,'#e8dcc4');g.addColorStop(1,'#c9b18c');
+ ctx.fillStyle=g;ctx.fillRect(0,horizon,W,H-horizon);
+ ctx.strokeStyle='rgba(120,95,60,.25)';ctx.lineWidth=1;
+ for(let i=1;i<9;i++){const y=horizon+(H-horizon)*Math.pow(i/9,1.7);
+  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+ // pool geometry (perspective trapezoid, widens as camera descends)
+ const topY=lerp(H*.46,H*.34,smooth(p)),botY=H*1.02;
+ const tw=lerp(W*.30,W*.40,smooth(p)),bw=W*.62,cx=W/2;
+ const TL=[cx-tw,topY],TR=[cx+tw,topY],BR=[cx+bw,botY],BL=[cx-bw,botY];
+ const edge=(a,b,f)=>[lerp(a[0],b[0],f),lerp(a[1],b[1],f)];
+ // coping
+ ctx.beginPath();ctx.moveTo(TL[0]-14,TL[1]-8);ctx.lineTo(TR[0]+14,TR[1]-8);
+ ctx.lineTo(BR[0]+26,BR[1]);ctx.lineTo(BL[0]-26,BL[1]);ctx.closePath();
+ ctx.fillStyle='#f7f2e4';ctx.fill();ctx.strokeStyle='rgba(90,70,40,.35)';ctx.stroke();
+ // empty shell (tile) then water fill level from scroll
+ ctx.save();ctx.beginPath();ctx.moveTo(...TL);ctx.lineTo(...TR);ctx.lineTo(...BR);ctx.lineTo(...BL);ctx.closePath();ctx.clip();
+ g=ctx.createLinearGradient(0,topY,0,botY);
+ g.addColorStop(0,'#e6ddc9');g.addColorStop(1,'#c9b995');
+ ctx.fillStyle=g;ctx.fillRect(0,topY,W,botY-topY);
+ ctx.strokeStyle='rgba(110,90,60,.28)';
+ for(let i=1;i<12;i++){const f=i/12,a=edge(TL,BL,f),b=edge(TR,BR,f);
+  ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();}
+ for(let i=1;i<10;i++){const f=i/10,a=edge(TL,TR,f),b=edge(BL,BR,f);
+  ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();}
+ // water: fill fraction eased, surface wave live-calculated
+ const fill=smooth(clamp((p-.06)/.82,0,1));
+ const surfY=lerp(botY,topY+6,fill);
+ if(fill>0.003){
+  ctx.beginPath();
+  const amp=2.2+fill*2.4;
+  for(let x=0;x<=W;x+=6){
+   const y=surfY+Math.sin(x*.028+t*2.1)*amp+Math.sin(x*.011-t*1.3)*amp*.7;
+   x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+  ctx.lineTo(W,botY);ctx.lineTo(0,botY);ctx.closePath();
+  g=ctx.createLinearGradient(0,surfY,0,botY);
+  g.addColorStop(0,'rgba(94,216,232,.92)');g.addColorStop(.35,'rgba(23,150,175,.94)');g.addColorStop(1,'rgba(6,84,112,.97)');
+  ctx.fillStyle=g;ctx.fill();
+  // caustic sparkles + sun glitter path
+  for(const s of spark){
+   const y=surfY+8+s.y*(botY-surfY-16);if(y>botY-4)continue;
+   const spread=lerp(tw,bw,(y-topY)/(botY-topY));
+   const x=cx+(s.x*2-1)*spread*.96;
+   const tw2=.35+.65*Math.abs(Math.sin(t*1.7+s.ph));
+   const sunPath=Math.max(0,1-Math.abs(x-sx)/(W*.30));
+   ctx.fillStyle=`rgba(255,252,230,${(0.10+0.5*sunPath)*tw2})`;
+   ctx.beginPath();ctx.ellipse(x,y,s.s*3.2,s.s,0,0,6.29);ctx.fill();}
+  // foam lace at surface
+  ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=2;ctx.beginPath();
+  for(let x=0;x<=W;x+=6){const y=surfY+Math.sin(x*.028+t*2.1)*amp+Math.sin(x*.011-t*1.3)*amp*.7;
+   x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();
+ }
+ ctx.restore();
+ // ladder (appears with finish stage)
+ const la=clamp((p-.42)/.15,0,1);
+ if(la>0){ctx.globalAlpha=la;ctx.strokeStyle='#dfe9ec';ctx.lineWidth=5;ctx.lineCap='round';
+  const lx=cx+tw*.72;
+  for(const dx of[0,26]){ctx.beginPath();ctx.moveTo(lx+dx,topY-26);
+   ctx.quadraticCurveTo(lx+dx,topY+6,lx+dx-8,topY+H*.16);ctx.stroke();}
+  ctx.lineWidth=4;for(let i=0;i<3;i++){const y=topY+H*(.045+i*.05);
+   ctx.beginPath();ctx.moveTo(lx-3-i*2,y);ctx.lineTo(lx+24-i*2,y);ctx.stroke();}
+  ctx.globalAlpha=1;}
+ // vignette for text
+ g=ctx.createLinearGradient(0,H*.45,0,H);
+ g.addColorStop(0,'rgba(4,30,40,0)');g.addColorStop(1,'rgba(4,30,40,.62)');
+ ctx.fillStyle=g;ctx.fillRect(0,H*.45,W,H*.55);
+ // lines land in their scroll windows, reverse on scroll up
+ for(const el of lines){const a=+el.dataset.a,b=+el.dataset.b;
+  const inn=smooth(clamp((p-a+.06)/.06,0,1)),out=smooth(clamp((b-p+.06)/.06,0,1));
+  const o=Math.min(inn,out);el.style.opacity=o.toFixed(3);
+  el.style.transform=`translateY(${((1-o)*26).toFixed(1)}px)`;}
+ bar.style.width=(p*100).toFixed(1)+'%';
+ if(visible&&!q.has('still'))requestAnimationFrame(draw);
+}
+new IntersectionObserver(e=>{const v=e[0].isIntersecting;
+ if(v&&!visible){visible=true;requestAnimationFrame(draw)}visible=v;}).observe(scrub);
+requestAnimationFrame(draw);
+document.getElementById('lead-form').addEventListener('submit',e=>{e.preventDefault();
+ document.getElementById('form-msg').textContent='Preview page — form not connected yet. Nothing was sent.';});
+</script></body></html>
